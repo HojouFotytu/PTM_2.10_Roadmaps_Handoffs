@@ -1,5 +1,10 @@
 # PTMagic 2.10 — Current Development Status
 
+## December 9 — Selectable 3m/5m OHLCV source acceptance
+
+Application branch `phase1/market-data-foundation`, tested source `f5eff7daafd70b1006d6d2d6de52e8164c821793`, documentation follow-up `b962fba743be2aee4bf7363fbd427f707122758d`. [application regression run #40](https://github.com/HojouFotytu/PTMagic/actions/runs/48231275493) confirms full solution build with zero warnings/errors and 364/364 offline regression groups. Source selection, cache isolation, exact trend calculations, invalid trend warnings, dependent trigger semantics, Monitor settings and funding-window regressions pass. The amendment to D-016 supersedes earlier fixed-five-minute source statements; historical acceptance remains source-specific. No trading strategy or installed settings changed. Real Binance/TestMode, browser and PT delivery acceptance have not been established by this run.
+
+
 
 ## CURRENT APPLICATION STATUS — November 26, 2026 (Dev 16)
 

@@ -1,5 +1,12 @@
 # PTMagic 2.10 — Current Decision Register
 
+## December 2026 — Owner-approved selectable OHLCV source (amends D-016)
+
+`MarketAnalyzer.CandleIntervalMinutes` permits 3 or 5, defaulting to 5 when absent. Collect only the selected source; inactive disk caches are not updated and their in-memory series are released. Restoring an interval uses its own cache and missing-data backfill. Exchange MarketTrends must be positive integer multiples of the selected source to be evaluated. Invalid trends and their dependent conditions are unavailable, with explicit Monitor and log diagnostics; do not silently round durations or halt the analyzer. Preserve existing three-valued evaluation, FAILSAFE and best-available evidence policy. Reject unsupported source intervals themselves. Raid frequency and retention hours remain independent. Funding observations retain native timing. No active strategy changes.
+
+**Evidence:** [application regression run #40](https://github.com/HojouFotytu/PTMagic/actions/runs/48231275493) at application `f5eff7daafd70b1006d6d2d6de52e8164c821793`: full solution build PASS, zero warnings/errors, 364/364 offline regression groups. 90 registered names include derived variants, not 90 independent measurements. Live deployment, exchange behavior and browser verification remain separate.
+
+
 
 ## D-063 — Optional operational FAILSAFE and best-available incomplete-data configuration (owner-approved November 26, 2026; engine source unverified)
 
@@ -120,7 +127,7 @@ Application source `891f709010c867259a6cde3df8e9c82781091b7f` (existing `phase1/
 | D-013 | **Active for continuous operation; startup extended by D-025.** When selection is indeterminate and no conclusively matching independent setting exists, retain the confirmed state rather than interpret unavailable as evidence for DEFAULT. |
 | D-014 | **Active for ordinary warm operation; startup amended by D-025.** A transient incomplete warm raid does not itself mandate a new SOM transition. Same-setting reapplication is permitted when needed. Logs distinguish selection, application, reapplication, acknowledgement, and simulation. |
 | D-015 | **Historical acceptance retained.** Phase 1A was closed as DONE—CONTAINED. The later Futures boundary-fix acceptance strengthens that record without rewriting it. |
-| D-016 | **Active.** Analytical duration comes from MarketTrend.TrendMinutes, with explicit endpoint contracts per metric. Five-minute OHLCV is source resolution. Lookback N counts trend-sized periods. |
+| D-016 | **Active as amended December 2026.** Analytical duration comes from MarketTrend.TrendMinutes, with explicit endpoint contracts per metric. Selected OHLCV source resolution is 3m or 5m (default 5m); lookback N counts trend-sized periods. Incompatible trends are unavailable, not rounded or fatal. |
 | D-017 | **Active, caller validation strengthened by D-028.** GlobalSetting, SMS activation, and SMS OffTrigger logic use true/false/unavailable. A conclusively true expression can match despite an unused unavailable branch. |
 | D-018 | **Active.** Display all distinct grouped metric warnings in the raid summary. Group duplicates; do not reintroduce the superseded five-group truncation. |
 | D-019 | **Active.** Phase 1C uses complete UTC trend-sized periods. Defaults: ATRPeriod=14, VolumeExpansionLookback=20, ATRPBreadthThreshold=0.5%, VolumeExpansionBreadthThreshold=1.0x, StrongVolumeExpansionThreshold=1.5x, TopNVolumeCount=10. Medians/breadth use 90% coverage; volume HHI/shares require their complete eligible volume population. |
