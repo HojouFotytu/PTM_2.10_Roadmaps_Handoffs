@@ -2,15 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Verify stage 8 CI before continuing. Replay synchronized 3m and 5m on matched historical data. Keep the active source unchanged.
+**Next step** — Replay synchronized 3m and 5m on matched historical data. Keep the active source unchanged.
 
 ## Development checkpoints
 
 ### 8 · Track volume extremes at completed trend boundaries
 
-[66975c09](https://github.com/HojouFotytu/PTMagic/commit/66975c09b15a976a5229e7342d6b9cdf111faa6f) · CI pending
+[66975c09](https://github.com/HojouFotytu/PTMagic/commit/66975c09b15a976a5229e7342d6b9cdf111faa6f) · [Run 58](https://github.com/HojouFotytu/PTMagic/actions/runs/49984695949) success
 
-VolumeConcentration and TopNVolumeShare now support HighAgeMinutes, LowAgeMinutes, DistanceFromHigh and DistanceFromLow suffixes. Breadth supports both distances. Distances are current minus saved event level. Existing breadth ages survive the upgrade. Older events without stored levels need a new strict extreme to publish distance. Volume history uses BreadthExtremeLookbackMinutes in whole trend periods and resets on membership changes. Stage 6 and 7 tests now increment the reported group count.
+VolumeConcentration and TopNVolumeShare now support HighAgeMinutes, LowAgeMinutes, DistanceFromHigh and DistanceFromLow suffixes. Breadth supports both distances. Distances are current minus saved event level. Existing breadth ages survive the upgrade. Older events without stored levels need a new strict extreme to publish distance. Volume history uses BreadthExtremeLookbackMinutes in whole trend periods and resets on membership changes. Stage 6 and 7 tests now increment the reported group count. Run 58 passed 418 offline groups with zero build warnings or errors.
 
 ### 7 · Breadth acceleration and consecutive changes
 
