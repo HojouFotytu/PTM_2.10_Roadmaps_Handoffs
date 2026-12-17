@@ -2,15 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Check run 51 and implement shared reservations and cooldowns across local processes. Current limits are still per process.
+**Next step** — Implement and test joint reservations, exchange metadata, pending weights and cooldowns across processes. The stage 2 limit is still per process.
 
 ## Development checkpoints
 
 ### 2 · Funding quota by page size
 
-[13ff95fa](https://github.com/HojouFotytu/PTMagic/commit/13ff95fa08f2074a1c2e3dd276ee735880c71de7) · CI pending
+[13ff95fa](https://github.com/HojouFotytu/PTMagic/commit/13ff95fa08f2074a1c2e3dd276ee735880c71de7) · [Run 51](https://github.com/HojouFotytu/PTMagic/actions/runs/49981555813) success
 
-Scheduler and dispatch now use the same requested limit. Large pages cost five units against the same 400-unit rolling budget as small pages. This caps all-large traffic at 80 and avoids assuming the two allowances add together. Added boundary, mixed-use and deadline checks.
+Scheduler and dispatch now use the same requested limit. Large pages cost five units against the same 400-unit rolling budget as small pages. This caps all-large traffic at 80 and avoids assuming the two allowances add together. Added boundary, mixed-use and deadline checks. Run 51 passed 385 groups with a clean solution build.
 
 ### 1 · Binance request accounting
 
