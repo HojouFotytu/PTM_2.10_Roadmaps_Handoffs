@@ -2,15 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Verify the corrected stage 6 CI run. Next, add acceleration and persistence using comparable observations.
+**Next step** — Next, add acceleration and persistence using comparable observations.
 
 ## Development checkpoints
 
 ### 6 · Trade-count expansion and average trade-size change
 
-[30b881e8](https://github.com/HojouFotytu/PTMagic/commit/30b881e8bd8700d1f9dacd521cb20733f7eaa461) · CI pending
+[30b881e8](https://github.com/HojouFotytu/PTMagic/commit/30b881e8bd8700d1f9dacd521cb20733f7eaa461) · [Run 56](https://github.com/HojouFotytu/PTMagic/actions/runs/49984112648) success
 
-SMS TradeCountExpansion uses VolumeExpansionLookback. AverageTradeSizeChange compares quote volume per trade over two completed periods. Prefix either name with Median for Global coverage. Both read existing cached candles. No changes to acquisition, retention or settings. Live request counts and incremental trading value remain unmeasured. Implementation `a49a6a7e`. Verify the four new trade metric scopes and registry totals.
+SMS TradeCountExpansion uses VolumeExpansionLookback. AverageTradeSizeChange compares quote volume per trade over two completed periods. Prefix either name with Median for Global coverage. Both read existing cached candles. No changes to acquisition, retention or settings. Live request counts and incremental trading value remain unmeasured. Implementation `a49a6a7e`. Verify the four new trade metric scopes and registry totals. Run 56 passed 415 offline groups with zero build warnings or errors.
 
 ### 5 · Nested trigger voting
 
