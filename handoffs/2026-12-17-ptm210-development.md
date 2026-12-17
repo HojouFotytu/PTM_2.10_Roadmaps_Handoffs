@@ -2,9 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Replay synchronized 3m and 5m on matched historical data. Keep the active source unchanged.
+**Next step** — Stages 1–9 are committed. Keep stage 10 on hold. Before any rollout, check ordinary runtime measurements from both instances for Binance usage and close-to-acknowledgement delay. Retain the 5m baseline. New feeds require a separate justification and combined IP budget at Extra High effort. Commit each future stage and update this handoff.
 
 ## Development checkpoints
+
+### 9 · Offline 3m and 5m comparison
+
+[b88769bd](https://github.com/HojouFotytu/PTMagic/commit/b88769bd60aa60435cd55084f4a2b82f06758884) · 3 Python tests passed · [Replay results](https://github.com/HojouFotytu/PTMagic/blob/b88769bd60aa60435cd55084f4a2b82f06758884/_Development/replay/README.md)
+
+Replayed 10,241 archived 1m candles across 43 symbols at 15m, 30m and 60m horizons. Source mirror `data/market/klines_1m` at `f9653d49` with 65 files. A second episode counter confirmed all six comparisons. On 15m direction, 3m caught 158 more switches, including 139 additional brief episodes. Warm requests increased 67% in the model. This tests sampling only. Profitability, true false-signal rates, live shared-IP peaks and end-to-end latency remain unverified. No application code changed after run 58.
 
 ### 8 · Track volume extremes at completed trend boundaries
 
@@ -22,7 +28,7 @@ BreadthAcceleration measures the second difference in percentage points per sour
 
 [30b881e8](https://github.com/HojouFotytu/PTMagic/commit/30b881e8bd8700d1f9dacd521cb20733f7eaa461) · [Run 56](https://github.com/HojouFotytu/PTMagic/actions/runs/49984112648) success
 
-SMS TradeCountExpansion uses VolumeExpansionLookback. AverageTradeSizeChange compares quote volume per trade over two completed periods. Prefix either name with Median for Global coverage. Both read existing cached candles. No changes to acquisition, retention or settings. Live request counts and incremental trading value remain unmeasured. Implementation `a49a6a7e`. Verify the four new trade metric scopes and registry totals. Run 56 passed 415 offline groups with zero build warnings or errors.
+SMS TradeCountExpansion uses VolumeExpansionLookback. AverageTradeSizeChange compares quote volume per trade over two completed periods. Prefix either name with Median for Global coverage. Both read existing cached candles. No changes to acquisition, retention or settings. Live request counts and incremental trading value remain unmeasured. Implementation `a49a6a7e`. Run 55 exposed the old registry total. The follow-up checks the new count and scopes. Run 56 passed 415 offline groups with zero build warnings or errors.
 
 ### 5 · Nested trigger voting
 
