@@ -2,9 +2,17 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Stages 1–9 are committed. Keep stage 10 on hold. Before any rollout, check ordinary runtime measurements from both instances for Binance usage and close-to-acknowledgement delay. Retain the 5m baseline. New feeds require a separate justification and combined IP budget at Extra High effort. Commit each future stage and update this handoff.
+**Next step** — Keep the 5m source and existing feeds. Verify actual IP usage for both PTM instances, both PT bots and the sync job during overlapping refreshes, PT chart reloads and recovery. Reconsider one shared OI history feed only if a matched, held-out comparison improves LONG or SHORT decisions and coverage fits the rolling budget. D-053 remains in force. Commit each future stage and record its evidence here.
 
 ## Development checkpoints
+
+### 10 · Feed feasibility assessed, collection deferred
+
+[f2eb506b](https://github.com/HojouFotytu/PTMagic/commit/f2eb506bd64bab704bc862708ff2f6c8f71bc2ed) · [Findings and offline budget calculator](https://github.com/HojouFotytu/PTMagic/tree/f2eb506bd64bab704bc862708ff2f6c8f71bc2ed/_Development/binance) · 5 Python checks passed. No runtime or configuration changes.
+
+The 17 December 12:38–15:11 KST sample contains 52 LONG and 51 SHORT raids over 518 markets with 384 hours of 5m data. The 3m raids were staggered. No rate-limit errors or PTM IP weight summaries appeared in these slices. At a modeled 2,400/min limit, simultaneous warm refreshes plus up to 200 weight from data sync leave 602 for both PT bots and other load at PTM’s 80% target. Independent premium passes exceed that target by 434 before PT traffic. Cold candle and first-seen acquisition can require 28,054 weight across both instances. The shared PTM limiter cannot govern external clients.
+
+One historical OI pass per closed 5m period would use 518 of the conservative combined 800 requests. Both OI and positioning need 1,036 even with one collector. No candidate has demonstrated incremental trading value. The older November failure returned successful but incomplete histories. Do not reduce coverage to fit. Reproduction uses the archived log mirror at `a6b8f92293d9`, UTC slices 03:40–06:10, with separate LONG and SHORT subdirectories.
 
 ### 9 · Offline 3m and 5m comparison
 
