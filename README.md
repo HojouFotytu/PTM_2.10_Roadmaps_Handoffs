@@ -1,9 +1,12 @@
 # PTMagic 2.10 — Market Analysis Expansion
 
+## Current PTMagic 2.10 handoff · 17 December 2026
 
-## Current application continuity — November 26, 2026 (PTMagic 2.10 Dev 16)
+Start with the [17 December 2026 development handoff](handoffs/2026-12-17-ptm210-development.md) for the latest implementation checkpoints, test evidence and next step. See [development status](STATUS.md) for the verified baseline. Earlier checkpoints below describe their respective dates.
 
-**Current authoritative application handoff:** [Dev 16 current AI handoff](handoffs/2026-11-26-ptm210-dev16-current.md). PTMagic source `phase1/market-data-foundation` at functional checkpoint `24db0b56bd7c33e32fcccfc25f6aaf40a1883bd5`; recent application and Monitor code is **committed, not yet build/lifecycle/runtime accepted at this head**. This is separate from older metric-development scope and the separate LONG/SHORT strategy settings maintained in the Settings workflow (now 0.10.3 Global Description metadata, DEFAULT 1.1.25; underlying operative strategy unchanged from 0.10.1).
+## Previous application checkpoint — November 26, 2026 (PTMagic 2.10 Dev 16)
+
+[Dev 16 handoff](handoffs/2026-11-26-ptm210-dev16-current.md). PTMagic source `phase1/market-data-foundation` at functional checkpoint `24db0b56bd7c33e32fcccfc25f6aaf40a1883bd5`; recent application and Monitor code is **committed, not yet build/lifecycle/runtime accepted at this head**. This is separate from older metric-development scope and the separate LONG/SHORT strategy settings maintained in the Settings workflow (now 0.10.3 Global Description metadata, DEFAULT 1.1.25; underlying operative strategy unchanged from 0.10.1).
 
 **Recent changes absent from historical 2026-11-19/22 material:** optional reserved operational `FAILSAFE` Global, incomplete-data best-available classification without FAILSAFE, independent stalled-raid watchdog, provisional WARN + persisted acknowledgement state, SMS suppression, generic sample definition in BOTH distribution Analyzer copies only; historical MarketData/DecisionHistory 30-day unified retention, no 256 MiB quota, storage estimator; numeric day/week/month ZIP periods for PT Data and PTMagic Logs, full _data export unchanged; Control menu/labels, Global descriptions/info icon and text tooltip cleanup; log/progress diagnostics; newer contextual metric/held-defense source. **Validated earlier**: DecisionHistory 17/17, one full solution build, PTDataExport 28/28. **Not validated**: current FAILSAFE ConfigurationLifecycle, new full build, browser behavior, live PT stop/buy/exit protection. Consult handoff for exact limitations and follow-up.
 
@@ -71,7 +74,8 @@ PTMagic 2.10 expands deterministic market analysis and the configuration-managem
 | Current implementation and acceptance status | [STATUS.md](STATUS.md) |
 | Cumulative effective 2.10 changes for PRs and merges | [CHANGELOG-2.10.md](CHANGELOG-2.10.md) |
 | Current decisions and supersession register | [DECISIONS.md](DECISIONS.md) |
-| Current PTMagic-wide handoff | [SOM safety, Phase 2 derivatives and persistence](handoffs/2026-11-10-som-enable-only.md) |
+| Current PTMagic-wide handoff | [17 December 2026 development handoff](handoffs/2026-12-17-ptm210-development.md) |
+| November 10 checkpoint | [SOM safety, Phase 2 derivatives and persistence](handoffs/2026-11-10-som-enable-only.md) |
 | Current Monitor handoff | [November 13 expandable asset metrics and value colors](handoffs/2026-11-13-monitor-inline-asset-metrics.md) |
 | Concise user roadmap | [ROADMAP.md](ROADMAP.md) |
 
@@ -143,7 +147,7 @@ Correctness work, bounded retention, and dependency validation continue as part 
 ## Historical records
 
 - [Historical roadmap index](roadmaps/README.md)
-- [Historical handoff index](handoffs/README.md)
+- [Development handoff index](handoffs/README.md)
 - [Dated implementation and evidence updates](updates/README.md)
 - [Pre-reconciliation document snapshots](history/README.md)
 - [Phase 0 architecture audit](audits/phase-0-architecture-audit.txt)
