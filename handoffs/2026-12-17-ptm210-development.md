@@ -2,9 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Next, add acceleration and persistence using comparable observations.
+**Next step** — Verify stage 7 CI before continuing. Extend strict extreme ages and distances to additional Global observations.
 
 ## Development checkpoints
+
+### 7 · Breadth acceleration and consecutive changes
+
+[acd63e1b](https://github.com/HojouFotytu/PTMagic/commit/acd63e1bf4dc37cf4d15355bfb7c8741d5a3ecfa) · CI pending
+
+BreadthAcceleration measures the second difference in percentage points per source close. BreadthStrengtheningCount and BreadthWeakeningCount reset on ties. A change in valid constituents or a missed source close restarts the comparison. Repeated reads do not advance it. This first implementation covers rolling Global breadth.
 
 ### 6 · Trade-count expansion and average trade-size change
 
