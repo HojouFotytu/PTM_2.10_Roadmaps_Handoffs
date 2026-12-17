@@ -2,15 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Check stage 3 CI before enabling timing changes. No deployed instance was touched.
+**Next step** — Align matching 5m and 3m Futures clocks with UTC closes. Keep mismatched schedules independent and measure actual delivery delay.
 
 ## Development checkpoints
 
 ### 3 · Local cross-process Binance coordination
 
-[75a0bbcf](https://github.com/HojouFotytu/PTMagic/commit/75a0bbcf22aae3a4504ad4e736915fb6cfd14f11) · CI pending
+[75a0bbcf](https://github.com/HojouFotytu/PTMagic/commit/75a0bbcf22aae3a4504ad4e736915fb6cfd14f11) · [Run 52](https://github.com/HojouFotytu/PTMagic/actions/runs/49981925213) success
 
-Atomic file replacement under an exclusive lock protects per-host counters, in-flight weight and cooldowns. Defaults to the operating system user’s local application data. The optional `PTMAGIC_BINANCE_STATE_DIR` groups processes on one host. Other machines and ProfitTrailer traffic remain external. A two-process test launches local child executables with a simulated clock.
+Atomic file replacement under an exclusive lock protects per-host counters, in-flight weight and cooldowns. Defaults to the operating system user’s local application data. The optional `PTMAGIC_BINANCE_STATE_DIR` groups processes on one host. Other machines and ProfitTrailer traffic remain external. A two-process test launches local child executables with a simulated clock. Run 52 passed 389 offline groups with zero build warnings or errors. The two processes admitted exactly 80 out of 120 large-page attempts. A restart retained the quota and longest cooldown.
 
 ### 2 · Funding quota by page size
 
