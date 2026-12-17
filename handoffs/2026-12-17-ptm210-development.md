@@ -2,9 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Align matching 5m and 3m Futures clocks with UTC closes. Keep mismatched schedules independent and measure actual delivery delay.
+**Next step** — Verify the timing CI run. Then implement nested three-valued voting and test Globals, SMS, OffTriggers and Monitor.
 
 ## Development checkpoints
+
+### 4 · UTC candle scheduling and latency
+
+[9d98ca5a](https://github.com/HojouFotytu/PTMagic/commit/9d98ca5a395ce44dca633ed5a24c9f5936b38401) · CI pending
+
+Matching Binance Futures schedules now target UTC closes with a deterministic 2–15 second offset per instance and directory. This is an initial engineering choice pending ordinary runtime timings. Immediate startup and preset reloads remain. CANDLE TIMING distinguishes acknowledged transfers, unchanged settings, previews and unconfirmed attempts. Review median and p95 latency and shared IP peaks on both instances before rollout.
 
 ### 3 · Local cross-process Binance coordination
 
