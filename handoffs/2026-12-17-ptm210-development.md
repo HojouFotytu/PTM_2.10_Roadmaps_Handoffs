@@ -2,9 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Switch from High to **Medium** for stages 6–9. Begin stage 6 with trade-count expansion and average trade-size change using completed candles already in cache. Verify identical requests at fixed retention. Commit each stage in PTMagic and record its commit, tests, limitations and next step here. Keep stage 10 on hold.
+**Next step** — Verify stage 6 CI before continuing. Next, add acceleration and persistence using comparable observations.
 
 ## Development checkpoints
+
+### 6 · Trade-count expansion and average trade-size change
+
+[a49a6a7e](https://github.com/HojouFotytu/PTMagic/commit/a49a6a7e6bbad996453201123ca854f28552768e) · CI pending
+
+SMS TradeCountExpansion uses VolumeExpansionLookback. AverageTradeSizeChange compares quote volume per trade over two completed periods. Prefix either name with Median for Global coverage. Both read existing cached candles. No changes to acquisition, retention or settings. Live request counts and incremental trading value remain unmeasured.
 
 ### 5 · Nested trigger voting
 
