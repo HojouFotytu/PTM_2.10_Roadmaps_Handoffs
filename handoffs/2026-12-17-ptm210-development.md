@@ -2,9 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Implement and test joint reservations, exchange metadata, pending weights and cooldowns across processes. The stage 2 limit is still per process.
+**Next step** — Check stage 3 CI before enabling timing changes. No deployed instance was touched.
 
 ## Development checkpoints
+
+### 3 · Local cross-process Binance coordination
+
+[75a0bbcf](https://github.com/HojouFotytu/PTMagic/commit/75a0bbcf22aae3a4504ad4e736915fb6cfd14f11) · CI pending
+
+Atomic file replacement under an exclusive lock protects per-host counters, in-flight weight and cooldowns. Defaults to the operating system user’s local application data. The optional `PTMAGIC_BINANCE_STATE_DIR` groups processes on one host. Other machines and ProfitTrailer traffic remain external. A two-process test launches local child executables with a simulated clock.
 
 ### 2 · Funding quota by page size
 
