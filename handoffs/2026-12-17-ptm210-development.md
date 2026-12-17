@@ -2,15 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Verify stage 5 CI and correct any failures at High effort. Then switch to Medium before stage 6.
+**Next step** — Switch from High to **Medium** for stages 6–9. Begin stage 6 with trade-count expansion and average trade-size change using completed candles already in cache. Verify identical requests at fixed retention. Commit each stage in PTMagic and record its commit, tests, limitations and next step here. Keep stage 10 on hold.
 
 ## Development checkpoints
 
 ### 5 · Nested trigger voting
 
-[935c8fdf](https://github.com/HojouFotytu/PTMagic/commit/935c8fdfb098afc69b24570fe9fe4876d89c93ac) · CI pending
+[935c8fdf](https://github.com/HojouFotytu/PTMagic/commit/935c8fdfb098afc69b24570fe9fe4876d89c93ac) · [Run 54](https://github.com/HojouFotytu/PTMagic/actions/runs/49982849892) success
 
-Global and SMS activation and persistent OffTriggers share `AtLeast`, `AtMost` and `Exactly`. Votes may nest or mix with Boolean expressions. Custom OffTriggers require unique tags on every time, volume and metric input. Only a confirmed true can remove an active SMS. Monitor help and architecture notes cover the syntax.
+Global and SMS activation and persistent OffTriggers share `AtLeast`, `AtMost` and `Exactly`. Votes may nest or mix with Boolean expressions. Custom OffTriggers require unique tags on every time, volume and metric input. Only a confirmed true can remove an active SMS. Monitor help and architecture notes cover the syntax. Run 54 built the full solution with zero warnings or errors and passed 415 offline groups. The matrix verified all 6,012 vote cases and 27 comparisons with the expanded two-of-three expression. Lifecycle and Monitor round-trip tests passed. [Application handoff](https://github.com/HojouFotytu/PTMagic/commit/d4809e202a28ff4f87a8d03a2d8f5b09d415c7f9) is a documentation-only follow-up.
 
 ### 4 · UTC candle scheduling and latency
 
