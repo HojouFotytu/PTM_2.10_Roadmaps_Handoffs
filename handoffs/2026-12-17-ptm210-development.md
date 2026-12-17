@@ -2,9 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Keep the 5m source and existing feeds. Verify actual IP usage for both PTM instances, both PT bots and the sync job during overlapping refreshes, PT chart reloads and recovery. Reconsider one shared OI history feed only if a matched, held-out comparison improves LONG or SHORT decisions and coverage fits the rolling budget. D-053 remains in force. Commit each future stage and record its evidence here.
+**Deployment candidate** — [PTMagic 2.10.0 · ae8b209c](https://github.com/HojouFotytu/PTMagic/commit/ae8b209cf11e1ebf2c972a59631512bf2b947f2b) · expected build `121720262148` (17 December 2026, 21:48 KST). Committed for deployment. Server rollout and acceptance remain pending.
+
+**Next step** — Build Core, PTMagic and Monitor from the same clean checkout. Preserve each instance’s settings and caches, stagger restarts and verify the source revision and build on both sides. Check the shared Binance quota directory and real IP usage during refreshes, chart reloads and recovery. Keep the 5m source and D-053 exclusions. Commit each future stage and update this handoff.
 
 ## Development checkpoints
+
+### Deployment preparation
+
+The application code matches [run 58](https://github.com/HojouFotytu/PTMagic/actions/runs/49984695949), which passed 418 offline groups. Only development documentation and offline tools changed afterward. All five budget checks and three interval replay checks passed again. No settings, deployment scripts or running processes changed.
 
 ### 10 · Feed feasibility assessed, collection deferred
 
