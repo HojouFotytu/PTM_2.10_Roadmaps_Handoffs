@@ -2,9 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Implement and test stage 5 nested voting for Globals, SMS and OffTriggers at High effort.
+**Next step** — Verify stage 5 CI and correct any failures at High effort. Then switch to Medium before stage 6.
 
 ## Development checkpoints
+
+### 5 · Nested trigger voting
+
+[935c8fdf](https://github.com/HojouFotytu/PTMagic/commit/935c8fdfb098afc69b24570fe9fe4876d89c93ac) · CI pending
+
+Global and SMS activation and persistent OffTriggers share `AtLeast`, `AtMost` and `Exactly`. Votes may nest or mix with Boolean expressions. Custom OffTriggers require unique tags on every time, volume and metric input. Only a confirmed true can remove an active SMS. Monitor help and architecture notes cover the syntax.
 
 ### 4 · UTC candle scheduling and latency
 
