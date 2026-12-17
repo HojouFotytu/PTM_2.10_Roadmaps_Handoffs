@@ -2,15 +2,15 @@
 
 **17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Next step** — Check run 50, then apply the page-size limits to preview and dispatch. Shared reservations are still pending.
+**Next step** — Verify stage 2 funding tiers, then coordinate reservations and cooldowns.
 
 ## Development checkpoints
 
 ### 1 · Binance request accounting
 
-[382148c5](https://github.com/HojouFotytu/PTMagic/commit/382148c58409e0242b8a048809af1f96f3bf8456) · CI pending
+[382148c5](https://github.com/HojouFotytu/PTMagic/commit/382148c58409e0242b8a048809af1f96f3bf8456) · [Run 50](https://github.com/HojouFotytu/PTMagic/actions/runs/49981304223) success
 
-Both transport paths record dispatch attempts by endpoint and page tier, retries, estimated weight, peak IP usage, waits, 429/418 counts and failed markets per raid. The isolated control sends 81 simulated large-page admissions across two trackers. This establishes the regression case before coordination. The release summary was restored in `302eda3e`.
+Both transport paths record dispatch attempts by endpoint and page tier, retries, estimated weight, peak IP usage, waits, 429/418 counts and failed markets per raid. The isolated control sends 81 simulated large-page admissions across two trackers. This establishes the regression case before coordination. The release summary was restored in `302eda3e`. Run 50 passed 383 groups, including the isolated control.
 
 **Verification boundary** — Offline tests only. No deployment, live Binance requests, trading settings or bot changes. Recheck the branch tip before continuing. The original plan below describes the starting state at `1df6173` and includes proposed work. The checkpoints above take precedence.
 
