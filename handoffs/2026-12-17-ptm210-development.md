@@ -1,14 +1,22 @@
 # PTMagic 2.10 development handoff
 
-**17 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
+**18 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Deployment candidate** — [PTMagic 2.10.0 · ae8b209c](https://github.com/HojouFotytu/PTMagic/commit/ae8b209cf11e1ebf2c972a59631512bf2b947f2b) · expected build `121720262148` (17 December 2026, 21:48 KST). Committed for deployment. Server rollout and acceptance remain pending.
+**Development head** · [7df13e5e](https://github.com/HojouFotytu/PTMagic/commit/7df13e5eb046d6e4afa20cc71b9f191df15d1a94) · expected build `121820262010` KST. The previous deployment candidate was [ae8b209c](https://github.com/HojouFotytu/PTMagic/commit/ae8b209cf11e1ebf2c972a59631512bf2b947f2b). No rollout or live Binance testing.
 
-**Next step** — Build Core, PTMagic and Monitor from the same clean checkout. Preserve each instance’s settings and caches, stagger restarts and verify the source revision and build on both sides. Check the shared Binance quota directory and real IP usage during refreshes, chart reloads and recovery. Keep the 5m source and D-053 exclusions. Commit each future stage and update this handoff.
+**Next step** · Preserve each instance’s settings, `_data/BreadthHistory` and `_data/NormalizedOhlcvCache`. Compare restored metrics against uninterrupted readings, check raid timing and verify shared IP usage on LONG and SHORT before rollout. Retain the 5m baseline and D-053 exclusions. Commit and update this handoff at each stage.
 
 ## Development checkpoints
 
-### Deployment preparation
+### 11 · Automatic metric history recovery
+
+[Implementation](https://github.com/HojouFotytu/PTMagic/commit/d84659aad0c5382893af7f9ed24d5c83acc1d8fa) · [Run 60](https://github.com/HojouFotytu/PTMagic/actions/runs/50282962605) built the Release solution with no warnings or errors and passed 422 offline groups, including a ten-market, two-batch recovery and restart.
+
+Uncapped breadth extremes, acceleration, streaks and volume extremes replay closed candles for the current market group. Original readings take precedence. Missing inputs keep affected comparisons unavailable until a gap is repaired or a complete newer window exists. Separate settings histories survive restarts. Historical ticker ranks cannot be inferred.
+
+Normal candle repair runs first. If a comparison lacks history beyond configured retention, a later warm refresh can request the missing older ranges. The shared limiter applies. Each instance can request up to eight 499-candle pages with a five-second cancellation budget per raid. PTMagic estimates up to 32 additional Futures request-weight units across both instances before retries. The 384h sample covers daily and weekly comparisons without this extension. No new feeds or strategy changes.
+
+### Previous deployment preparation · [ae8b209c](https://github.com/HojouFotytu/PTMagic/commit/ae8b209cf11e1ebf2c972a59631512bf2b947f2b)
 
 The application code matches [run 58](https://github.com/HojouFotytu/PTMagic/actions/runs/49984695949), which passed 418 offline groups. Only development documentation and offline tools changed afterward. All five budget checks and three interval replay checks passed again. No settings, deployment scripts or running processes changed.
 
