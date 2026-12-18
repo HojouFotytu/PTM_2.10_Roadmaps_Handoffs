@@ -2,11 +2,19 @@
 
 **18 December 2026 KST** · [Application branch](https://github.com/HojouFotytu/PTMagic/tree/phase1/market-data-foundation) · [Decisions](../DECISIONS.md) · [Status](../STATUS.md)
 
-**Development head** · [7df13e5e](https://github.com/HojouFotytu/PTMagic/commit/7df13e5eb046d6e4afa20cc71b9f191df15d1a94) · expected build `121820262010` KST. The previous deployment candidate was [ae8b209c](https://github.com/HojouFotytu/PTMagic/commit/ae8b209cf11e1ebf2c972a59631512bf2b947f2b). No rollout or live Binance testing.
+**Development head** · [0a0e5e79](https://github.com/HojouFotytu/PTMagic/commit/0a0e5e79fdcdc06f601f99f46e7a743e01201145) · expected build `121820262102` KST. Offline verification only.
 
-**Next step** · Preserve each instance’s settings, `_data/BreadthHistory` and `_data/NormalizedOhlcvCache`. Compare restored metrics against uninterrupted readings, check raid timing and verify shared IP usage on LONG and SHORT before rollout. Retain the 5m baseline and D-053 exclusions. Commit and update this handoff at each stage.
+**Next step** · Preserve `_data/BreadthHistory` and `_data/NormalizedOhlcvCache`. Check the first raid for `Metric history H1/Breadth` and `Metric history M15/Breadth`, recovered ages or a specific blocking market. Confirm timing and shared Binance usage on both instances. Keep the 5m source and D-053 exclusions. Commit and update this handoff at each stage.
 
 ## Development checkpoints
+
+### 12 · Recover earlier events from a full baseline
+
+[Run 61](https://github.com/HojouFotytu/PTMagic/actions/runs/50291109742) passed the Release build and 426 offline groups. Tests cover 515 simulated markets, both 24h windows, verified listings, same-close restart and a targeted older candle download.
+
+Stage 11 could stop with 289 levels and no strict high or low. Resume from the oldest checked window until both events are found or a source is unavailable. A missing event stays unavailable. Full present-day coverage no longer produces a coverage warning. A rally without pullback leaders has no overlap excess. Keep it in the trend log and warn if a trigger needs it.
+
+The 216h analyzer settings cover the 24h baseline and another lookback. Search all available candles first. A shorter cache may request up to one additional lookback under the existing shared limits. No new feeds, changes to live settings or deployment.
 
 ### 11 · Automatic metric history recovery
 
