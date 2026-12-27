@@ -1,6 +1,8 @@
-# PTMagic 2.10 — Market Analysis Expansion
+# PTMagic 3.0 — Market Analysis Expansion
 
-## Current PTMagic 2.10 handoff · 17 December 2026
+[PTMagic 3.0.0](https://github.com/HojouFotytu/PTMagic/commit/b03c8e05bad06b23a72fb47c47da5b0e728cffbe) continues the work previously called 2.10. See the [3.0 changelog](CHANGELOG-3.0.md) for the current release notes. The repository name and dated handoffs retain the earlier version for existing links.
+
+## PTMagic 2.10 handoff · 17 December 2026
 
 Start with the [17 December 2026 development handoff](handoffs/2026-12-17-ptm210-development.md) for the latest implementation checkpoints, test evidence and next step. See [development status](STATUS.md) for the verified baseline. Earlier checkpoints below describe their respective dates.
 
@@ -61,7 +63,7 @@ The current application retains **43 registered metric names, 30 global-capable 
 
 **Current documentation checkpoint: November 12, 2026. D-053 is the active metric scope; older dated text below is historical.**
 
-PTMagic 2.10 expands deterministic market analysis and the configuration-management layer around ProfitTrailer. Its scope includes normalized market data, price and volume measurements, correlation, future derivatives and liquidity measurements, GlobalSetting/SMS integration, and native inspection and validation. It has no external AI layer.
+PTMagic 3.0 expands deterministic market analysis and the configuration-management layer around ProfitTrailer. Its scope includes normalized market data, price and volume measurements, correlation, future derivatives and liquidity measurements, GlobalSetting/SMS integration, and native inspection and validation. It has no external AI layer.
 
 | Item | Current authority |
 |---|---|
@@ -69,10 +71,10 @@ PTMagic 2.10 expands deterministic market analysis and the configuration-managem
 | Application branch | `phase1/market-data-foundation` |
 | Last inspected application code HEAD before handoff documentation | `bda2394eccd0e0439a8578bf7c7b1c4287e15382` (branch moves with docs updates; recheck live HEAD before edits) |
 | Last Taker Flow offline-verified source | `f7d802facfabb4611098d695d88a269d60daa278` (16.1s build; 33/33 focused PASS; configured taker runtime pending) |
-| Framework / application version | .NET 10 / 2.10.0 |
+| Framework / application version | .NET 10 / 3.0.0 |
 | Current technical plan | [roadmaps/CURRENT.md](roadmaps/CURRENT.md) |
 | Current implementation and acceptance status | [STATUS.md](STATUS.md) |
-| Cumulative effective 2.10 changes for PRs and merges | [CHANGELOG-2.10.md](CHANGELOG-2.10.md) |
+| Cumulative 3.0 changes for PRs and merges | [CHANGELOG-3.0.md](CHANGELOG-3.0.md) |
 | Current decisions and supersession register | [DECISIONS.md](DECISIONS.md) |
 | Current PTMagic-wide handoff | [17 December 2026 development handoff](handoffs/2026-12-17-ptm210-development.md) |
 | November 10 checkpoint | [SOM safety, Phase 2 derivatives and persistence](handoffs/2026-11-10-som-enable-only.md) |
@@ -107,9 +109,9 @@ The November 9 NLog presentation update colors all `TestMode`-identified console
 
 ## Scope boundary
 
-This repository governs the PTMagic 2.10 application and its public capabilities. Personal trading strategies, strategy presets, long/short strategy roadmaps, and their trading results are independent projects. They are neither deliverables nor release gates for PTMagic 2.10.
+This repository governs the PTMagic 3.0 application and its public capabilities. Personal trading strategies, strategy presets, long/short strategy roadmaps, and their trading results are independent projects. They are neither deliverables nor release gates for PTMagic 2.10.
 
-The completed 2.9 modernization is historical context. Its performance results must not be presented as measurements of the expanded 2.10 pipeline.
+The completed 2.9 modernization is historical context. Its performance results must not be presented as measurements of the expanded 3.0 pipeline.
 
 ## Read order and precedence
 
@@ -142,7 +144,7 @@ Correctness work, bounded retention, and dependency validation continue as part 
 
 ## Release-change record for PRs and merges
 
-[CHANGELOG-2.10.md](CHANGELOG-2.10.md) records only the resulting 2.10 changes that remain in effect, from the November 2 foundation through the current implementation. It is mirrored in the application repository so the file travels with code merges. Update both copies in the same development handoff, consolidate or remove superseded entries, and reference the relevant sections in PR, merge and release descriptions. Keep future work in the roadmap and preserve exact execution provenance. [D-039](DECISIONS.md#d-039--cumulative-effective-change-record-for-prs-and-merges) defines maintenance.
+[CHANGELOG-3.0.md](CHANGELOG-3.0.md) records the 3.0 changes that remain in effect, from the November 2 foundation through the current implementation. It is mirrored in the application repository so the file travels with code merges. Update both copies in the same development handoff, consolidate or remove superseded entries, and reference the relevant sections in PR, merge and release descriptions. Keep future work in the roadmap and preserve exact execution provenance. [D-039](DECISIONS.md#d-039--cumulative-effective-change-record-for-prs-and-merges) defines maintenance.
 
 ## Historical records
 
